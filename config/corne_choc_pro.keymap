@@ -15,14 +15,14 @@
 #include <behaviors/unicode.dtsi>
 #include <zmk-unicode/keys-extra.h>
 
-#define DEFAULT 0
-#define DIACRITIQUES 1
-#define SYMBOLS 2
-#define NAVIGATION 3
-#define FUNCTIONS 4
-#define NUMBERS 5
-#define MOUSE_MEDIA 6
-#define SYSTEM 7
+#define ADEXTRE 0
+#define DIA 1
+#define SYM 2
+#define NAV 3
+#define FUN 4
+#define NUM 5
+#define MNM 6
+#define SYS 7
 
 &mt {
     flavor = "tap-preferred";
@@ -35,15 +35,6 @@
 
 / {
     behaviors {
-	system: system_hold_tap {
-            compatible = "zmk,behavior-hold-tap";
-            label = "SYSTEM_HOLD_TAP";
-            #binding-cells = <2>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <200>;
-            bindings = <&mo>, <&rgb_ug_status_macro>;
-        };
-
 	caps_word_ht: caps_word_hold_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -94,14 +85,6 @@
     };
 
      macros {
-        rgb_ug_status_macro: rgb_ug_status_macro_0 {
-            label = "RGB_UG_STATUS";
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings
-                = <&rgb_ug RGB_STATUS>;
-        };
-
         bt_0: bt_profile_macro_0 {
             label = "BT_0";
             compatible = "zmk,behavior-macro";
@@ -165,12 +148,12 @@
             // |  ESC |  À  |  È  |  É   |   P   |  B  |  FUN  |  MNM  |     G    |   M   |   L  |  ’  |  K  |  SYS  |
             // |   Z  |GUI/O|ALT/A|CTRL/I|SHIFT/T|  V  |  NAV  |  NUM  |     F    |SHIFT/S|CTRL/N|ALT/R|GUI/U|   Ù   |
             // | LEFT |  ,  |  Q  |  Y   |   D   |  W  |               |     X    |   C   |   H  |  J  |  .  | RIGHT |
-            //                    | DEL  |  BSPC |E/SYM|               |SPACE/DIAC|  RET  |  TAB |
+            //                    | DEL  |  BSPC |E/SYM|               |SPACE/DIA |  RET  |  TAB |
             bindings = <
-                &kp ESC                    &uc UC_FR_A_GRAVE  &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P        &kp B   &tog FUN &tog MNM  &kp G       &kp M        &kp L       &qmark_ht APOS   &excl_ht K        &system SYSTEM 0
+                &kp ESC                    &uc UC_FR_A_GRAVE  &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P        &kp B   &tog FUN &tog MNM  &kp G       &kp M        &kp L       &qmark_ht APOS   &excl_ht K        &tog SYS
                 &kp Z                      &mt LGUI O         &mt LALT A        &mt LCTRL I       &mt LSHIFT T &kp V   &tog NAV &tog NUM  &kp F       &mt RSHIFT S &mt RCTRL N &mt RALT R       &mt RGUI U        &uc UC_FR_U_GRAVE
                 &caps_word_ht LEFT_ARROW 0 &semi_ht COMMA     &kp Q             &kp Y             &kp D        &kp W                      &kp X       &kp C        &kp H       &kp J            &colon_ht PERIOD  &pscrn_ht RIGHT_ARROW
-                                                                                &kp DEL           &kp BSPC     &lt 2 E                    &lt 1 SPACE &kp RET      &kp TAB
+                                                                                &kp DEL           &kp BSPC     &lt SYM E                    &lt 1 SPACE &kp RET      &kp TAB
             >;
         };
 
