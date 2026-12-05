@@ -150,7 +150,7 @@
             // | LEFT |  ,  |  Q  |  Y   |   D   |  W  |               |     X    |   C   |   H  |  J  |  .  | RIGHT |
             //                    | DEL  |  BSPC |E/SYM|               |SPACE/DIA |  RET  |  TAB |
             bindings = <
-                &kp ESC                    &uc UC_FR_A_GRAVE  &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P        &kp B   &tog FUN &tog MNM  &kp G         &kp M        &kp L       &qmark_ht APOS   &excl_ht K        &tog SYS
+                &kp ESC                    &uc UC_FR_A_GRAVE  &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P        &kp B   &tog FUN &tog MNM  &kp G         &kp M        &kp L       &qmark_ht SQT    &excl_ht K        &tog SYS
                 &kp Z                      &mt LGUI O         &mt LALT A        &mt LCTRL I       &mt LSHIFT T &kp V   &tog NAV &tog NUM  &kp F         &mt RSHIFT S &mt RCTRL N &mt RALT R       &mt RGUI U        &uc UC_FR_U_GRAVE
                 &caps_word_ht LEFT_ARROW 0 &semi_ht COMMA     &kp Q             &kp Y             &kp D        &kp W                      &kp X         &kp C        &kp H       &kp J            &colon_ht PERIOD  &pscrn_ht RIGHT_ARROW
                                                                                 &kp DEL           &kp BSPC     &lt SYM E                  &lt DIA SPACE &kp RET      &kp TAB
