@@ -56,7 +56,7 @@
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
-            bindings = <&macr>, <&kp>;
+            bindings = <&colon_macro>, <&kp>;
         };
 
 	qmark_ht: question_hold_tap {
@@ -64,7 +64,7 @@
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
-            bindings = <&macr>, <&kp>;
+            bindings = <&qmark_macro>, <&kp>;
         };
 
 	excl_ht: exclamation_hold_tap {
@@ -72,7 +72,7 @@
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
-            bindings = <&macr>, <&kp>;
+            bindings = <&excl_macro>, <&kp>;
         };
 
 	pscrn_ht: printscreen_hold_tap {
@@ -85,6 +85,30 @@
     };
 
     macros {
+	colon_macro: colon_macro {
+	    compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp LSHFT>,
+                       <&macro_tap &kp SEMICOLON>,
+                       <&macro_release &kp LSHFT>;
+	};
+
+	qmark_macro: qmark_macro {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp LSHFT>,
+                       <&macro_tap &kp SLASH>,
+                       <&macro_release &kp LSHFT>;
+	};
+
+	excl_macro: excl_macro {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp LSHFT>,
+                       <&macro_tap &kp N1>,
+                       <&macro_release &kp LSHFT>;
+        };
+
         bt_0: bt_profile_macro_0 {
             label = "BT_0";
             compatible = "zmk,behavior-macro";
@@ -148,9 +172,9 @@
             // | LEFT |  ,  |  Q  |  Y   |   D   |  W  |               |     X    |   C   |   H  |  J  |  .  | RIGHT |
             //                    | DEL  |  BSPC |E/SYM|               |SPACE/DIA |  RET  |  TAB |
             bindings = <
-                &kp ESC             &uc UC_FR_A_GRAVE        &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P        &kp B     &tog FUN &tog MNM &kp G         &kp M        &kp L       &qmark_ht LS(SLASH) SINGLE_QUOTE      &excl_ht LS(1) K               &tog SYS
-                &kp Z               &mt LGUI O               &mt LALT A        &mt LCTRL I       &mt LSHIFT T &kp V     &tog NAV &tog NUM &kp F         &mt RSHIFT S &mt RCTRL N &mt RALT R                            &mt RGUI U                     &uc UC_FR_U_GRAVE
-                &capsword_ht 0 LEFT &semi_ht SEMICOLON COMMA &kp Q             &kp Y             &kp D        &kp W                       &kp X         &kp C        &kp H       &kp J                                 &colon_ht LS(SEMICOLON) PERIOD &pscrn_ht PRINTSCREEN RIGHT
+                &kp ESC             &uc UC_FR_A_GRAVE        &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P        &kp B     &tog FUN &tog MNM &kp G         &kp M        &kp L       &qmark_ht 0 SINGLE_QUOTE &excl_ht 0 K       &tog SYS
+                &kp Z               &mt LGUI O               &mt LALT A        &mt LCTRL I       &mt LSHIFT T &kp V     &tog NAV &tog NUM &kp F         &mt RSHIFT S &mt RCTRL N &mt RALT R               &mt RGUI U         &uc UC_FR_U_GRAVE
+                &capsword_ht 0 LEFT &semi_ht SEMICOLON COMMA &kp Q             &kp Y             &kp D        &kp W                       &kp X         &kp C        &kp H       &kp J                    &colon_ht 0 PERIOD &pscrn_ht PRINTSCREEN RIGHT
                                                                                &kp DEL           &kp BSPC     &lt SYM E                   &lt DIA SPACE &kp RET      &kp TAB
             >;
         };
