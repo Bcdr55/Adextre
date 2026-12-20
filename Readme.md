@@ -1,3 +1,15 @@
+# Adextre layout
+
+Adextre layout was created by Patrick Jamet a.k.a Pyjam.
+
+The original version has been modified to suit Corne keyboard’s shield. 
+
+The author, Patrick Jamet a.k.a. Pyjam, does not endorse these modifications in any way.
+
+Adextre layout is released under a CC-BY-SA 4.0 license.
+
+License: https://forum.bepo.fr/d/1947-adextre-pour-ergodox-thumb-cluster
+
 # Keebart ZMK Firmware
 
 This repository contains the ZMK firmware configuration for Keebart wireless
