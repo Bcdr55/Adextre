@@ -29,8 +29,7 @@
 #define NAV 3
 #define FUN 4
 #define NUM 5
-#define MNM 6
-#define SYS 7
+#define SYS 6
 
 &mt {
     flavor = "tap-preferred";
@@ -47,7 +46,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
-            tapping-term-ms = <200>;
+            tapping-term-ms = <300>;
             bindings = <&caps_word>, <&kp>;
         };
 
@@ -55,7 +54,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
-            tapping-term-ms = <200>;
+            tapping-term-ms = <300>;
             bindings = <&kp>, <&kp>;
         };
 
@@ -63,7 +62,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
-            tapping-term-ms = <200>;
+            tapping-term-ms = <300>;
             bindings = <&colon_macro>, <&kp>;
         };
 
@@ -71,7 +70,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
-            tapping-term-ms = <200>;
+            tapping-term-ms = <300>;
             bindings = <&qmark_macro>, <&kp>;
         };
 
@@ -79,7 +78,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
-            tapping-term-ms = <200>;
+            tapping-term-ms = <300>;
             bindings = <&excl_macro>, <&kp>;
         };
 
@@ -87,7 +86,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
-            tapping-term-ms = <200>;
+            tapping-term-ms = <300>;
             bindings = <&kp>, <&kp>;
         };
     };
@@ -175,13 +174,13 @@
         adextre_layer {
             display-name = "Adextre";
             // --------------------------------------------------------------------------------
-            // |  ESC |  À  |  È  |  É   |   P   |  B  |  FUN  |  MNM  |     G    |    M    |   L  |  ’  |  K  |  SYS  |
-            // |   Z  |GUI/O|ALT/A|CTRL/I|SHIFT/T|  V  |  NAV  |  NUM  |     F    | SHIFT/S |CTRL/N|ALT/R|GUI/U|   Ù   |
+            // |  ESC |  À  |  È  |  É   |   P   |  B  |  FUN  |  SYS  |     G    |    M    |   L  |  ’  |  K  |   Ù   |
+            // |   Ç  |GUI/O|ALT/A|CTRL/I|SHIFT/T|  V  |  NAV  |  NUM  |     F    | SHIFT/S |CTRL/N|ALT/R|GUI/U|   Z   |
             // | LEFT |  ,  |  Q  |  Y   |   D   |  W  |               |     X    |    C    |   H  |  J  |  .  | RIGHT |
             //                    | DEL  | E/SYM | BSPC|               |   RET    |SPACE/DIA|  TAB |
             bindings = <
-                &kp ESC             &uc UC_FR_A_GRAVE        &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P        &kp B     &tog FUN &tog MNM &kp G    &kp M         &kp L       &qmark_ht 0 SINGLE_QUOTE &excl_ht 0 K       &tog SYS
-                &kp Z               &mt LGUI O               &mt LALT A        &mt LCTRL I       &mt LSHIFT T &kp V     &tog NAV &tog NUM &kp F    &mt RSHIFT S  &mt RCTRL N &mt RALT R               &mt RGUI U         &uc UC_FR_U_GRAVE
+                &kp ESC             &uc UC_FR_A_GRAVE        &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P        &kp B     &tog FUN &tog SYS &kp G    &kp M         &kp L       &qmark_ht 0 SINGLE_QUOTE &excl_ht 0 K       &uc UC_FR_U_GRAVE
+                &uc UC_FR_C_CEDILLA &mt LGUI O               &mt LALT A        &mt LCTRL I       &mt LSHIFT T &kp V     &tog NAV &tog NUM &kp F    &mt RSHIFT S  &mt RCTRL N &mt RALT R               &mt RGUI U         &kp Z
                 &capsword_ht 0 LEFT &semi_ht SEMICOLON COMMA &kp Q             &kp Y             &kp D        &kp W                       &kp X    &kp C         &kp H       &kp J                    &colon_ht 0 PERIOD &pscrn_ht PRINTSCREEN RIGHT
                                                                                &kp DEL           &lt SYM E    &kp BSPC                    &kp RET  &lt DIA SPACE &kp TAB
             >;
@@ -190,15 +189,15 @@
         diacritiques_layer {
             display-name = "Diacritiques";
             // -----------------------------------------------------------------------------------------
-            // |   Ñ  |  Ö  |  Ä  |  Ï  |  Ë  |  U  |        |       |          |     |     |     |     |      |
-            // |   Ç  |  Ô  |  Â  |  Î  |  Ê  |  Û  |        |       |          |     |     |     |     |  WIN |
-            // |   ß  |  Œ  |  Æ  |  Ÿ  |     |     |                |          |     |     |     |     | LINUX|
+            // |      |  Ö  |  Ä  |  Ï  |  Ë  |  U  |        |       |          |     |     |     |     |      |
+            // |      |  Ô  |  Â  |  Î  |  Ê  |  Û  |        |       |          |  ß  |  Ñ  |     |     | LINUX|
+            // |      |  Œ  |  Æ  |  Ÿ  |     |     |                |          |     |     |     |     |  WIN |
             //                    |     |     |     |                |          |     |     |
             bindings = <
-                &none               &uc UC_DE_OE            &uc UC_DE_AE            &uc UC_FR_I_DIAERESIS  &uc UC_FR_E_DIAERESIS  &uc UC_FR_U_DIAERESIS  &none  &none  &trans &trans  &trans &trans &trans &none
-                &uc UC_FR_C_CEDILLA &uc UC_FR_O_CIRCUMFLEX  &uc UC_FR_A_CIRCUMFLEX  &uc UC_FR_I_CIRCUMFLEX &uc UC_FR_E_CIRCUMFLEX &uc UC_FR_U_CIRCUMFLEX &none  &none  &trans &trans  &trans &trans &trans &uc UC_SET_WIN_COMPOSE
-                &uc UC_ES_N_TILDE   &uc UC_FR_OE            &uc UC_FR_AE            &uc UC_FR_Y_DIAERESIS  &trans                 &trans                               &trans &trans  &trans &trans &trans &uc UC_SET_LINUX
-                                                                                    &trans                 &trans                 &trans                               &trans &trans  &trans
+                &none  &uc UC_DE_OE            &uc UC_DE_AE            &uc UC_FR_I_DIAERESIS  &uc UC_FR_E_DIAERESIS  &uc UC_FR_U_DIAERESIS  &none  &none  &trans &trans  &trans &trans &trans &none
+                &trans &uc UC_FR_O_CIRCUMFLEX  &uc UC_FR_A_CIRCUMFLEX  &uc UC_FR_I_CIRCUMFLEX &uc UC_FR_E_CIRCUMFLEX &uc UC_FR_U_CIRCUMFLEX &none  &none  &trans &trans  &trans &trans &trans &uc UC_SET_LINUX
+                &trans &uc UC_FR_OE            &uc UC_FR_AE            &uc UC_FR_Y_DIAERESIS  &trans                 &trans                               &trans &trans  &trans &trans &trans &uc UC_SET_WIN_COMPOSE
+                                                                       &trans                 &trans                 &trans                               &trans &trans  &trans
             >;
         };
 
@@ -210,9 +209,9 @@
             // |  "   | "|" |  \  |  /  |  _  |   ~   |               |          |      |       |          |          |           |
             //                    |     |     |       |               |          |      |       |
             bindings = <
-                &none    &uc UC_SECTION_SIGN  &kp AMPS &kp HASH &kp AT    &uc UC_DEGREE_SIGN &none &none &uc UC_CURR_CURRENCY              &uc UC_CURR_EURO                                 &uc UC_CURR_POUND &kp DOLLAR       &kp PRCNT                                         &none
+                &none    &uc UC_SECTION_SIGN  &kp AMPS &kp HASH &kp AT    &uc UC_DEGREE_SIGN &none &none &uc UC_CURR_CURRENCY              &uc UC_CURR_EURO                                 &uc UC_CURR_POUND &kp DOLLAR       &kp PRCNT                                         &uc UC_PER_MILLE_SIGN
                 &kp LBRC &kp LBKT             &kp LPAR &kp RPAR &kp RBKT  &kp RBRC           &none &none &uc UC_LEFT_DOUBLE_QUOTATION_MARK &uc UC_LEFT_POINTING_DOUBLE_ANGLE_QUOTATION_MARK &kp LT            &kp GT           &uc UC_RIGHT_POINTING_DOUBLE_ANGLE_QUOTATION_MARK &uc UC_RIGHT_DOUBLE_QUOTATION_MARK
-                &kp DQT  &kp PIPE             &kp BSLH &kp FSLH &kp UNDER &kp TILDE                      &uc UC_BULLET                     &uc UC_NARROW_NO_BREAK_SPACE                     &uc UC_HYPHEN     &uc UC_EN_DASH   &uc UC_EM_DASH                                    &uc UC_HORIZONTAL_ELLIPSIS
+                &kp DQT  &kp PIPE             &kp BSLH &kp FSLH &kp UNDER &kp TILDE                      &uc UC_NARROW_NO_BREAK_SPACE      &uc UC_BULLET                                    &uc UC_HYPHEN     &uc UC_EN_DASH   &uc UC_EM_DASH                                    &uc UC_HORIZONTAL_ELLIPSIS
                                                        &trans   &trans    &trans                         &trans                            &trans                                           &trans
             >;
         };
@@ -220,30 +219,30 @@
         navigation_layer {
             display-name = "Navigation";
             // -----------------------------------------------------------------------------------------
-            // |      |      |     |      |       |       |       |       |          | PG_UP |  UP   |   PG_DN  |          |        |
-            // |      |      |     |      |       |       |       |       |    PLUS  | LEFT  |  DOWN |  RIGHT   |  MINUS   |        |
-            // |      |      |     |      |       |       |               |          | HOME  |       |   END    |          |        |
-            //                     |      |       |       |               |          |       |       |
+            // |      |  MB4 |  RCLK   |  MOVE_UP  |    LCLK   |  SCRL_UP |       |       |          | PG_DN |  UP   |   PG_UP  |          |        |
+            // |      |  MB5 |MOVE_LEFT| MOVE_DOWN | MOVE_RIGHT|  SCRL_DN |       |       |    PLUS  | LEFT  |  DOWN |  RIGHT   |  MINUS   |        |
+            // |      | LGUI | LALT    | LCTRL     |   LSHIFT  |          |               |          | HOME  |       |   END    |          |        |
+            //                         |           |           |          |               |          |       |       |
             bindings = <
-                &trans &none  &none  &none  &none  &none  &trans &trans &none    &kp PG_UP &kp UP   &kp PG_DN &none     &none
-                &none  &trans &trans &trans &trans &none  &trans &trans &kp PLUS &kp LEFT  &kp DOWN &kp RIGHT &kp MINUS &none
-                &none  &none  &none  &none  &none  &none                &none    &kp HOME  &none    &kp END   &none     &none
-                                     &trans &trans &trans               &trans   &trans    &trans       
+                &trans &mkp MB4 &mkp RCLK      &mmv MOVE_UP   &mkp LCLK       &msc SCRL_UP &trans &trans &none    &kp PG_DN &kp UP   &kp PG_UP &none     &none
+                &none  &mkp MB5 &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_DN &trans &trans &kp PLUS &kp LEFT  &kp DOWN &kp RIGHT &kp MINUS &none
+                &none  &kp LGUI &kp LALT       &kp LCTRL      &kp LSHIFT      &none                      &none    &kp HOME  &none    &kp END   &none     &none
+                                               &trans         &trans          &trans                     &trans   &trans    &trans       
             >;
         };
 
         functions_layer {
             display-name = "Functions";
             // -----------------------------------------------------------------------------------------
-            // |      |      |     |      |       |       |       |       |          |   F5  |   F6  |   F7  |  F8  |        |
-            // |      |      |     |      |       |       |       |       |          |   F1  |   F2  |   F3  |  F4  |        |
-            // |      |      |     |      |       |       |               |          |   F9  |   F10 |   F11 |  F12 |        |
-            //                     |      |       |       |               |          |       |       |
+            // |      |      | C_VOL_DOWN |   C_MUTE   | C_VOL_UP  | C_RECORD |       |       |       |   F5  |   F6  |   F7  |  F8  |        |
+            // |      |      |  C_PREV    |C_PLAY_PAUSE|  C_NEXT   | C_STOP   |       |       |       |   F1  |   F2  |   F3  |  F4  |        |
+            // |      | LGUI |    LALT    |  LCTRL     |   LSHIFT  |          |       |       |       |   F9  |   F10 |   F11 |  F12 |        |
+            //                            |            |           |          |               |       |       |       |
             bindings = <
-                &trans &none  &none  &none  &none  &none  &trans &trans &none  &kp F5 &kp F6  &kp F7  &kp F8  &none
-                &none  &trans &trans &trans &trans &none  &trans &trans &none  &kp F1 &kp F2  &kp F3  &kp F4  &none
-                &none  &none  &none  &none  &none  &none                &none  &kp F9 &kp F10 &kp F11 &kp F12 &none
-                                     &trans &trans &trans               &trans &trans &trans             
+                &trans &none    &kp C_VOL_DN   &kp C_MUTE &kp C_VOL_uP &kp C_RECORD &trans &trans &none  &kp F5 &kp F6  &kp F7  &kp F8  &none
+                &none  &none    &kp C_PREV     &kp C_PP   &kp C_NEXT   &kp C_STOP   &trans &trans &none  &kp F1 &kp F2  &kp F3  &kp F4  &none
+                &none  &kp LGUI &kp LALT       &kp LCTRL  &kp LSHIFT   &none                      &none  &kp F9 &kp F10 &kp F11 &kp F12 &none
+                                               &trans     &trans       &trans                     &trans &trans &trans             
             >;
         };
 
@@ -262,33 +261,18 @@
             >;
         };
 
-        mouse_media_layer {
-            display-name = "Mouse-Media";
-            // -----------------------------------------------------------------------------------------
-            // |      |      | C_VOL_DOWN |   C_MUTE   |  C_VOL_UP   |       |       |       |     MB4  |  LCLK    |   MOVE_UP   |   RCLK    |  MB5       |    |
-            // |      |      |  C_PREV    |C_PLAY_PAUSE|  C_NEXT     |       |       |       |          | MOVE_LEFT|   MOVE_DOWN | MOVE_RIGHT|  SCRL_UP   |    |
-            // |      |      |  C_SNAPSHOT|   C_STOP   |  C_RECORD   |       |               |          |          |             |           |  SCRL_DOWN |    |
-            //                            |            |             |       |               |          |          |             |
-            bindings = <
-                &trans &none  &kp C_VOL_UP   &kp C_MUTE &kp C_VOL_DN &none &trans &trans &mkp MB4 &mkp LCLK      &mmv MOVE_UP   &mkp RCLK       &mkp MB5     &none
-                &none  &none  &kp C_PREV     &kp C_PP   &kp C_NEXT   &none &trans &trans &none    &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_UP &none
-                &none  &none  &kp C_SNAPSHOT &kp C_STOP &kp C_RECORD &none               &none    &none          &none          &none           &none        &none
-                                             &trans     &trans       &trans              &trans   &trans         &trans       
-            >;
-        };
-
         system_layer {
            display-name = "System";
             // -----------------------------------------------------------------------------------------
-            // | UNLK   |       | BT_CLR_ALL|BT_CLR|OUT_USB|       |       |       |    EFF   |  BRI  |  HUI  | SAI  |  SPI |        |
-            // |   BT4  |   BT3 | BT2       |  BT1 |  BT0  |       |       |       |    TOG   |  BRD  |  HUD  | SAD  |  SPD |        |
-            // |  RESET |       |           |      |       |  BOOT |               |   BOOT   |       |       |      |      |  RESET |
+            // | UNLK   |       | BT_CLR_ALL|BT_CLR|OUT_USB|       |       |       |          | EFF   |  BRI  |  HUI  | SAI  |  SPI  |
+            // |   BT4  |   BT3 | BT2       |  BT1 |  BT0  |       |       |       |          | TOG   |  BRD  |  HUD  | SAD  |  SPD  |
+            // |  RESET |       |           |      |       |  BOOT |               |   BOOT   |       |       |       |      | RESET |
             //                              |      |       |       |               |          |       |       |
             bindings = <
-                &studio_unlock &none        &bt BT_CLR_ALL &bt BT_CLR   &out OUT_USB &none         &none &none &rgb_ug RGB_EFF &rgb_ug RGB_BRI &rgb_ug RGB_HUI &rgb_ug RGB_SAI &rgb_ug RGB_SPI &trans
-                &bt_4          &bt_3        &bt_2          &bt_1        &bt_0        &none         &none &none &rgb_ug RGB_TOG &rgb_ug RGB_BRD &rgb_ug RGB_HUD &rgb_ug RGB_SAD &rgb_ug RGB_SPD &none
-                &sys_reset     &none        &trans         &none        &none        &bootloader               &bootloader     &none           &none           &none           &none	       &sys_reset
-                                            &none          &none        &none                                  &none           &none           &none       
+                &studio_unlock &none        &bt BT_CLR_ALL &bt BT_CLR   &out OUT_USB &none         &none &none &none       &rgb_ug RGB_EFF &rgb_ug RGB_BRI &rgb_ug RGB_HUI &rgb_ug RGB_SAI &rgb_ug RGB_SPI
+                &bt_4          &bt_3        &bt_2          &bt_1        &bt_0        &none         &none &none &none       &rgb_ug RGB_TOG &rgb_ug RGB_BRD &rgb_ug RGB_HUD &rgb_ug RGB_SAD &rgb_ug RGB_SPD
+                &sys_reset     &none        &trans         &none        &none        &bootloader               &bootloader &none           &none           &none           &none	   &sys_reset
+                                            &none          &none        &none                                  &none       &none           &none       
             >;
         };
     };
