@@ -189,15 +189,15 @@
         diacritiques_layer {
             display-name = "Diacritiques";
             // -----------------------------------------------------------------------------------------
-            // |      |  Ö  |  Ä  |  Ï  |  Ë  |  U  |        |       |          |     |     |     |     |      |
-            // |      |  Ô  |  Â  |  Î  |  Ê  |  Û  |        |       |          |  ß  |  Ñ  |     |     | LINUX|
+            // |      |  Ö  |  Ä  |  Ï  |  Ë  |     |        |       |          |     |     |     |  U  |      |
+            // |      |  Ô  |  Â  |  Î  |  Ê  |     |        |       |          |  ß  |  Ñ  |     |  Û  | LINUX|
             // |      |  Œ  |  Æ  |  Ÿ  |     |     |                |          |     |     |     |     |  WIN |
             //                    |     |     |     |                |          |     |     |
             bindings = <
-                &none  &uc UC_DE_OE            &uc UC_DE_AE            &uc UC_FR_I_DIAERESIS  &uc UC_FR_E_DIAERESIS  &uc UC_FR_U_DIAERESIS  &none  &none  &trans &trans  &trans &trans &trans &none
-                &trans &uc UC_FR_O_CIRCUMFLEX  &uc UC_FR_A_CIRCUMFLEX  &uc UC_FR_I_CIRCUMFLEX &uc UC_FR_E_CIRCUMFLEX &uc UC_FR_U_CIRCUMFLEX &none  &none  &trans &trans  &trans &trans &trans &uc UC_SET_LINUX
-                &trans &uc UC_FR_OE            &uc UC_FR_AE            &uc UC_FR_Y_DIAERESIS  &trans                 &trans                               &trans &trans  &trans &trans &trans &uc UC_SET_WIN_COMPOSE
-                                                                       &trans                 &trans                 &trans                               &trans &trans  &trans
+                &none  &uc UC_DE_OE            &uc UC_DE_AE            &uc UC_FR_I_DIAERESIS  &uc UC_FR_E_DIAERESIS  &trans &none  &none  &trans &trans       &trans            &trans &uc UC_FR_U_DIAERESIS  &none
+                &trans &uc UC_FR_O_CIRCUMFLEX  &uc UC_FR_A_CIRCUMFLEX  &uc UC_FR_I_CIRCUMFLEX &uc UC_FR_E_CIRCUMFLEX &trans &none  &none  &trans &uc UC_DE_SS &uc UC_ES_N_TILDE &trans &uc UC_FR_U_CIRCUMFLEX &uc UC_SET_LINUX
+                &trans &uc UC_FR_OE            &uc UC_FR_AE            &uc UC_FR_Y_DIAERESIS  &trans                 &trans               &trans &trans       &trans            &trans &trans                 &uc UC_SET_WIN_COMPOSE
+                                                                       &trans                 &trans                 &trans               &trans &trans       &trans
             >;
         };
 
@@ -269,10 +269,10 @@
             // |  RESET |       |           |      |       |  BOOT |               |   BOOT   |       |       |       |      | RESET |
             //                              |      |       |       |               |          |       |       |
             bindings = <
-                &studio_unlock &none        &bt BT_CLR_ALL &bt BT_CLR   &out OUT_USB &none         &none &none &none       &rgb_ug RGB_EFF &rgb_ug RGB_BRI &rgb_ug RGB_HUI &rgb_ug RGB_SAI &rgb_ug RGB_SPI
-                &bt_4          &bt_3        &bt_2          &bt_1        &bt_0        &none         &none &none &none       &rgb_ug RGB_TOG &rgb_ug RGB_BRD &rgb_ug RGB_HUD &rgb_ug RGB_SAD &rgb_ug RGB_SPD
-                &sys_reset     &none        &trans         &none        &none        &bootloader               &bootloader &none           &none           &none           &none	   &sys_reset
-                                            &none          &none        &none                                  &none       &none           &none       
+                &studio_unlock &none        &bt BT_CLR_ALL &bt BT_CLR   &out OUT_USB &none         &none &trans &none       &rgb_ug RGB_EFF &rgb_ug RGB_BRI &rgb_ug RGB_HUI &rgb_ug RGB_SAI &rgb_ug RGB_SPI
+                &bt_4          &bt_3        &bt_2          &bt_1        &bt_0        &none         &none &none  &none       &rgb_ug RGB_TOG &rgb_ug RGB_BRD &rgb_ug RGB_HUD &rgb_ug RGB_SAD &rgb_ug RGB_SPD
+                &sys_reset     &none        &none          &none        &none        &bootloader                &bootloader &none           &none           &none           &none	    &sys_reset
+                                                           &none        &none        &none                      &none       &none           &none       
             >;
         };
     };
