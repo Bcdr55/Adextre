@@ -216,8 +216,8 @@
             // |      |  Œ  |  Æ  |  Ÿ  |     |     |                |          |     |     |     |     |  WIN |
             //                    |     |     |     |                |          |     |     |
             bindings = <
-                &none  &uc UC_DE_OE            &uc UC_DE_AE            &uc UC_FR_I_DIAERESIS  &uc UC_FR_E_DIAERESIS  &trans &none  &none  &trans &trans       &trans            &trans &uc UC_FR_U_DIAERESIS  &none
-                &trans &uc UC_FR_O_CIRCUMFLEX  &uc UC_FR_A_CIRCUMFLEX  &uc UC_FR_I_CIRCUMFLEX &uc UC_FR_E_CIRCUMFLEX &trans &none  &none  &trans &uc UC_DE_SS &uc UC_ES_N_TILDE &trans &uc UC_FR_U_CIRCUMFLEX &uc UC_SET_LINUX
+                &none  &uc UC_DE_OE            &uc UC_DE_AE            &uc UC_FR_I_DIAERESIS  &uc UC_FR_E_DIAERESIS  &trans &trans &trans &trans &trans       &trans            &trans &uc UC_FR_U_DIAERESIS  &none
+                &trans &uc UC_FR_O_CIRCUMFLEX  &uc UC_FR_A_CIRCUMFLEX  &uc UC_FR_I_CIRCUMFLEX &uc UC_FR_E_CIRCUMFLEX &trans &trans &trans &trans &uc UC_DE_SS &uc UC_ES_N_TILDE &trans &uc UC_FR_U_CIRCUMFLEX &uc UC_SET_LINUX
                 &trans &uc UC_FR_OE            &uc UC_FR_AE            &uc UC_FR_Y_DIAERESIS  &trans                 &trans               &trans &trans       &trans            &trans &trans                 &uc UC_SET_WIN_COMPOSE
                                                                        &trans                 &trans                 &trans               &trans &trans       &trans
             >;
