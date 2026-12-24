@@ -24,8 +24,8 @@
 #include <zmk-unicode/keys-extra.h>
 
 #define ADEXTRE 0
-#define DIA 1
-#define SYM 2
+#define SYM 1
+#define DIA 2
 #define NAV 3
 #define FUN 4
 #define NUM 5
@@ -41,6 +41,13 @@
 };
 
 / {
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        system_layer {
+            if-layers = <NAV NUM>;
+            then-layer = <SYS>;
+        };
+
     behaviors {
 	capsword_ht: capsword_hold_tap {
             compatible = "zmk,behavior-hold-tap";
@@ -174,30 +181,15 @@
         adextre_layer {
             display-name = "Adextre";
             // --------------------------------------------------------------------------------
-            // |  ESC |  À  |  È  |  É   |   P   |  B  |  FUN  |  SYS  |     G    |    M    |   L  |  ’  |  K  |   Ù   |
-            // |   Ç  |GUI/O|ALT/A|CTRL/I|SHIFT/T|  V  |  NAV  |  NUM  |     F    | SHIFT/S |CTRL/N|ALT/R|GUI/U|   Z   |
+            // |  ESC |  À  |  È  |  É   |   P   |  B  |  NAV  |  NUM  |     G    |    M    |   L  |  ’  |  K  |   Ù   |
+            // |   Ç  |GUI/O|ALT/A|CTRL/I|SHIFT/T|  V  |  DIA  |  FUN  |     F    | SHIFT/S |CTRL/N|ALT/R|GUI/U|   Z   |
             // | LEFT |  ,  |  Q  |  Y   |   D   |  W  |               |     X    |    C    |   H  |  J  |  .  | RIGHT |
-            //                    | DEL  | E/SYM | BSPC|               |   RET    |SPACE/DIA|  TAB |
+            //                    | DEL  | E/SYM | BSPC|               |   RET    |SPACE/SYM|  TAB |
             bindings = <
-                &kp ESC             &uc UC_FR_A_GRAVE        &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P        &kp B     &tog FUN &tog SYS &kp G    &kp M         &kp L       &qmark_ht 0 SINGLE_QUOTE &excl_ht 0 K       &uc UC_FR_U_GRAVE
-                &uc UC_FR_C_CEDILLA &mt LGUI O               &mt LALT A        &mt LCTRL I       &mt LSHIFT T &kp V     &tog NAV &tog NUM &kp F    &mt RSHIFT S  &mt RCTRL N &mt RALT R               &mt RGUI U         &kp Z
+                &kp ESC             &uc UC_FR_A_GRAVE        &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P        &kp B     &tog NAV &tog NUM &kp G    &kp M         &kp L       &qmark_ht 0 SINGLE_QUOTE &excl_ht 0 K       &uc UC_FR_U_GRAVE
+                &uc UC_FR_C_CEDILLA &mt LGUI O               &mt LALT A        &mt LCTRL I       &mt LSHIFT T &kp V     &tog DIA &tog FUN &kp F    &mt RSHIFT S  &mt RCTRL N &mt RALT R               &mt RGUI U         &kp Z
                 &capsword_ht 0 LEFT &semi_ht SEMICOLON COMMA &kp Q             &kp Y             &kp D        &kp W                       &kp X    &kp C         &kp H       &kp J                    &colon_ht 0 PERIOD &pscrn_ht PRINTSCREEN RIGHT
-                                                                               &kp DEL           &lt SYM E    &kp BSPC                    &kp RET  &lt DIA SPACE &kp TAB
-            >;
-        };
-
-        diacritiques_layer {
-            display-name = "Diacritiques";
-            // -----------------------------------------------------------------------------------------
-            // |      |  Ö  |  Ä  |  Ï  |  Ë  |     |        |       |          |     |     |     |  U  |      |
-            // |      |  Ô  |  Â  |  Î  |  Ê  |     |        |       |          |  ß  |  Ñ  |     |  Û  | LINUX|
-            // |      |  Œ  |  Æ  |  Ÿ  |     |     |                |          |     |     |     |     |  WIN |
-            //                    |     |     |     |                |          |     |     |
-            bindings = <
-                &none  &uc UC_DE_OE            &uc UC_DE_AE            &uc UC_FR_I_DIAERESIS  &uc UC_FR_E_DIAERESIS  &trans &none  &none  &trans &trans       &trans            &trans &uc UC_FR_U_DIAERESIS  &none
-                &trans &uc UC_FR_O_CIRCUMFLEX  &uc UC_FR_A_CIRCUMFLEX  &uc UC_FR_I_CIRCUMFLEX &uc UC_FR_E_CIRCUMFLEX &trans &none  &none  &trans &uc UC_DE_SS &uc UC_ES_N_TILDE &trans &uc UC_FR_U_CIRCUMFLEX &uc UC_SET_LINUX
-                &trans &uc UC_FR_OE            &uc UC_FR_AE            &uc UC_FR_Y_DIAERESIS  &trans                 &trans               &trans &trans       &trans            &trans &trans                 &uc UC_SET_WIN_COMPOSE
-                                                                       &trans                 &trans                 &trans               &trans &trans       &trans
+                                                                               &kp DEL           &lt SYM E    &kp BSPC                    &kp RET  &lt SYM SPACE &kp TAB
             >;
         };
 
@@ -213,6 +205,21 @@
                 &kp LBRC &kp LBKT             &kp LPAR &kp RPAR &kp RBKT  &kp RBRC           &none &none &uc UC_LEFT_DOUBLE_QUOTATION_MARK &uc UC_LEFT_POINTING_DOUBLE_ANGLE_QUOTATION_MARK &kp LT            &kp GT           &uc UC_RIGHT_POINTING_DOUBLE_ANGLE_QUOTATION_MARK &uc UC_RIGHT_DOUBLE_QUOTATION_MARK
                 &kp DQT  &kp PIPE             &kp BSLH &kp FSLH &kp UNDER &kp TILDE                      &uc UC_NARROW_NO_BREAK_SPACE      &uc UC_BULLET                                    &uc UC_HYPHEN     &uc UC_EN_DASH   &uc UC_EM_DASH                                    &uc UC_HORIZONTAL_ELLIPSIS
                                                        &trans   &trans    &trans                         &trans                            &trans                                           &trans
+            >;
+        };
+
+        diacritiques_layer {
+            display-name = "Diacritiques";
+            // -----------------------------------------------------------------------------------------
+            // |      |  Ö  |  Ä  |  Ï  |  Ë  |     |        |       |          |     |     |     |  U  |      |
+            // |      |  Ô  |  Â  |  Î  |  Ê  |     |        |       |          |  ß  |  Ñ  |     |  Û  | LINUX|
+            // |      |  Œ  |  Æ  |  Ÿ  |     |     |                |          |     |     |     |     |  WIN |
+            //                    |     |     |     |                |          |     |     |
+            bindings = <
+                &none  &uc UC_DE_OE            &uc UC_DE_AE            &uc UC_FR_I_DIAERESIS  &uc UC_FR_E_DIAERESIS  &trans &none  &none  &trans &trans       &trans            &trans &uc UC_FR_U_DIAERESIS  &none
+                &trans &uc UC_FR_O_CIRCUMFLEX  &uc UC_FR_A_CIRCUMFLEX  &uc UC_FR_I_CIRCUMFLEX &uc UC_FR_E_CIRCUMFLEX &trans &none  &none  &trans &uc UC_DE_SS &uc UC_ES_N_TILDE &trans &uc UC_FR_U_CIRCUMFLEX &uc UC_SET_LINUX
+                &trans &uc UC_FR_OE            &uc UC_FR_AE            &uc UC_FR_Y_DIAERESIS  &trans                 &trans               &trans &trans       &trans            &trans &trans                 &uc UC_SET_WIN_COMPOSE
+                                                                       &trans                 &trans                 &trans               &trans &trans       &trans
             >;
         };
 
@@ -269,10 +276,10 @@
             // |  RESET |       |           |      |       |  BOOT |               |   BOOT   |       |       |       |      | RESET |
             //                              |      |       |       |               |          |       |       |
             bindings = <
-                &studio_unlock &none        &bt BT_CLR_ALL &bt BT_CLR   &out OUT_USB &none         &none &trans &none       &rgb_ug RGB_EFF &rgb_ug RGB_BRI &rgb_ug RGB_HUI &rgb_ug RGB_SAI &rgb_ug RGB_SPI
-                &bt_4          &bt_3        &bt_2          &bt_1        &bt_0        &none         &none &none  &none       &rgb_ug RGB_TOG &rgb_ug RGB_BRD &rgb_ug RGB_HUD &rgb_ug RGB_SAD &rgb_ug RGB_SPD
-                &sys_reset     &none        &none          &none        &none        &bootloader                &bootloader &none           &none           &none           &none	    &sys_reset
-                                                           &none        &none        &none                      &none       &none           &none       
+                &studio_unlock &none        &bt BT_CLR_ALL &bt BT_CLR   &out OUT_USB &none         &trans &trans &none       &rgb_ug RGB_EFF &rgb_ug RGB_BRI &rgb_ug RGB_HUI &rgb_ug RGB_SAI &rgb_ug RGB_SPI
+                &bt_4          &bt_3        &bt_2          &bt_1        &bt_0        &none         &none  &none  &none       &rgb_ug RGB_TOG &rgb_ug RGB_BRD &rgb_ug RGB_HUD &rgb_ug RGB_SAD &rgb_ug RGB_SPD
+                &sys_reset     &none        &none          &none        &none        &bootloader                 &bootloader &none           &none           &none           &none	    &sys_reset
+                                                           &none        &none        &none                       &none       &none           &none       
             >;
         };
     };
