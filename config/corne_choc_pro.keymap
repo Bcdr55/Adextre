@@ -41,13 +41,6 @@
 };
 
 / {
-    conditional_layers {
-        compatible = "zmk,conditional-layers";
-        system_layer {
-            if-layers = <NAV NUM>;
-            then-layer = <SYS>;
-        };
-
     behaviors {
 	capsword_ht: capsword_hold_tap {
             compatible = "zmk,behavior-hold-tap";
@@ -154,7 +147,7 @@
             label = "BT_3";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-    !5        bindings
+            bindings
                 = <&out OUT_BLE>,
                   <&bt BT_SEL 3>;
         };
