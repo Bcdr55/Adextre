@@ -121,3 +121,30 @@
         reg = <0x36>;
     };
 };
+
+/ {
+    rgb_layer_indicator {
+        compatible = "zmk,rgb-layer-indicator";
+        NAV {
+            layer = <3>;
+            color-hsb = <349 25 50>;
+            leds = <20>;
+        };
+        FUN {
+            layer = <4>;
+            color-hsb = <349 25 50>;
+            leds = <6>;
+        };
+	NUM {
+            layer = <5>;
+            color-hsb = <349 25 50>;
+            leds = <21>;
+        };
+    };
+
+    rgb_ble_indicator {
+        compatible = "zmk,rgb-ble-indicator";
+        leds = <9 10 11 12 13>;
+        color-hsb = <180 100 50>;
+    };
+};
