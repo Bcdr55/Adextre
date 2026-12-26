@@ -4,6 +4,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: urob
       url-base: https://github.com/urob
+    - name: casab
+      url-base: https://github.com/casab
     - name: Bcdr55
       url-base: https://github.com/Bcdr55
   projects:
@@ -19,12 +21,12 @@ manifest:
       revision: main
     - name: zmk-rgb-battery-indicator
       remote: casab
-      revision: main
+      revision: d8b491c738a8b6763ee29a032c71b1c2f8def9f0
     - name: zmk-rgb-layer-indicator
       remote: casab
-      revision: main
+      revision: 820f919de66a36d66a2e3d09911d334e6e3605b0
     - name: zmk-rgb-ble-indicator
       remote: casab
-      revision: main
+      revision: fc6f6cffcc0c2525f0173d78e7a6d55382d648d6
   self:
     path: config
