@@ -37,7 +37,7 @@
 
 / {
     behaviors {
-	slo_lt: slo_layer_tap {
+	slo_lt: slow_layer_tap {
 	    compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
@@ -46,7 +46,7 @@
             bindings = <&kp>, <&kp>;
 	};
 
-	slo_mt: slo_mod_tap {
+	slo_mt: slow_mod_tap {
 	    compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
@@ -187,14 +187,14 @@
             display-name = "Adextre";
             // --------------------------------------------------------------------------------
             // |  ESC |  À  |  È  |  É   |   P   |    B   |  FUN  |  NUM  |     G    |    M    |   L  |  ’  |  K  |   Ù   |
-            // |   Ç  |GUI/O|ALT/A|CTRL/I|SHIFT/T|    V   |  NAV  |  SYS  |     F    | SHIFT/S |CTRL/N|ALT/R|GUI/U|   Z   |
+            // |   Ç  |GUI/O|ALT/A|CTRL/I|SHIFT/T|    V   |  NAV  |BAT/SYS|     F    | SHIFT/S |CTRL/N|ALT/R|GUI/U|   Z   |
             // | LEFT |  ,  |  Q  |  Y   |   D   |    W   |               |     X    |    C    |   H  |  J  |  .  | RIGHT |
             //                    | DEL  | E/SYM |BSPC/DIA|               | RET/DIA  |SPACE/SYM|  TAB |
             bindings = <
-                &kp ESC             &uc UC_FR_A_GRAVE        &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P            &kp B            &tog FUN &tog NUM &kp G           &kp M             &kp L           &qmark_ht 0 SINGLE_QUOTE &excl_ht 0 K       &uc UC_FR_U_GRAVE
-                &uc UC_FR_C_CEDILLA &slo_mt LGUI O           &slo_mt LALT A    &slo_mt LCTRL I   &slo_mt LSHIFT T &kp V            &tog NAV &mo SYS  &kp F           &slo_mt RSHIFT S  &slo_mt RCTRL N &slo_mt RALT R           &slo_mt RGUI U     &kp Z
-                &capsword_ht 0 LEFT &semi_ht SEMICOLON COMMA &kp Q             &kp Y             &kp D            &kp W                              &kp X           &kp C             &kp H           &kp J                    &colon_ht 0 PERIOD &pscrn_ht PRINTSCREEN RIGHT
-                                                                               &kp DEL           &slo_lt SYM E    &slo_lt DIA BSPC                   &slo_lt DIA RET &slo_lt SYM SPACE &kp TAB
+                &kp ESC             &uc UC_FR_A_GRAVE        &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P            &kp B            &tog FUN &tog NUM      &kp G           &kp M             &kp L           &qmark_ht 0 SINGLE_QUOTE &excl_ht 0 K       &uc UC_FR_U_GRAVE
+                &uc UC_FR_C_CEDILLA &slo_mt LGUI O           &slo_mt LALT A    &slo_mt LCTRL I   &slo_mt LSHIFT T &kp V            &tog NAV &lt_bat SYS 0 &kp F           &slo_mt RSHIFT S  &slo_mt RCTRL N &slo_mt RALT R           &slo_mt RGUI U     &kp Z
+                &capsword_ht 0 LEFT &semi_ht SEMICOLON COMMA &kp Q             &kp Y             &kp D            &kp W                                   &kp X           &kp C             &kp H           &kp J                    &colon_ht 0 PERIOD &pscrn_ht PRINTSCREEN RIGHT
+                                                                               &kp DEL           &slo_lt SYM E    &slo_lt DIA BSPC                        &slo_lt DIA RET &slo_lt SYM SPACE &kp TAB
             >;
         };
 
@@ -276,16 +276,45 @@
         system_layer {
            display-name = "System";
             // -----------------------------------------------------------------------------------------
-            // |        |  UNLK | BT_CLR_ALL|BT_CLR|OUT_USB|       |       |       |          | EFF   |  BRI  |  HUI  | SAI  |  SPI  |
-            // |   BT4  |   BT3 | BT2       |  BT1 |  BT0  |       |       |       |          | TOG   |  BRD  |  HUD  | SAD  |  SPD  |
-            // |  BOOT  | RESET |           |      |       |       |               |          |       |       |       | RESET|  BOOT |
+            // |        |  UNLK | BT_CLR_ALL|BT_CLR|OUT_USB|  BOOT |       |       |   BOOT   | EFF   |  BRI  |  HUI  | SAI  |  SPI  |
+            // |   BT4  |   BT3 | BT2       |  BT1 |  BT0  | RESET |       |       |  RESET   | TOG   |  BRD  |  HUD  | SAD  |  SPD  |
+            // |        |       |           |      |       |       |               |          |       |       |       |      |       |
             //                              |      |       |       |               |          |       |       |
             bindings = <
-                &none       &studio_unlock &bt BT_CLR_ALL &bt BT_CLR   &out OUT_USB &none &none &none  &none &rgb_ug RGB_EFF &rgb_ug RGB_BRI &rgb_ug RGB_HUI &rgb_ug RGB_SAI &rgb_ug RGB_SPI
-                &bt_4       &bt_3          &bt_2          &bt_1        &bt_0        &none &none &trans &none &rgb_ug RGB_TOG &rgb_ug RGB_BRD &rgb_ug RGB_HUD &rgb_ug RGB_SAD &rgb_ug RGB_SPD
-                &bootloader &sys_reset     &none          &none        &none        &none              &none &none           &none           &none	     &sys_reset      &bootloader
-                                                          &none        &none        &none              &none &none           &none       
+                &none       &studio_unlock &bt BT_CLR_ALL &bt BT_CLR   &out OUT_USB &bootloader &none &none  &bootloader &rgb_ug RGB_EFF &rgb_ug RGB_BRI &rgb_ug RGB_HUI &rgb_ug RGB_SAI &rgb_ug RGB_SPI
+                &bt_4       &bt_3          &bt_2          &bt_1        &bt_0        &sys_reset  &none &trans &sys_reset  &rgb_ug RGB_TOG &rgb_ug RGB_BRD &rgb_ug RGB_HUD &rgb_ug RGB_SAD &rgb_ug RGB_SPD
+                &none       &none          &none          &none        &none        &none                    &none       &none           &none           &none	         &none           &none
+                                                          &none        &none        &none                    &none       &none           &none       
             >;
         };
+    };
+};
+
+/ {
+    chosen {
+        zmk,underglow = &led_overlay;
+    };
+
+    led_overlay: led_overlay {
+        compatible = "zmk,led-strip-overlay";
+        led-strip = <&led_strip>;
+        chain-length = <23>;
+        identify;   /* remove once you have noted the LED numbers */
+    };
+
+    behaviors {
+        bat_ind: battery_indicator {
+            compatible = "zmk,behavior-rgb-battery-indicator";
+            #binding-cells = <0>;
+            leds = <0 1 2 3 4>;   /* left to right */
+        };
+
+        lt_bat: lt_battery_indicator {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+	    flavor = "tap-preferred";
+	    tapping-term-ms = <1000>;
+            bindings = <&mo>, <bat_ind>;
+        }; 
     };
 };
