@@ -18,7 +18,7 @@ manifest:
       revision: v0.3 # Should match ZMK release.
     - name: zmk-rgb-led-overlay
       remote: Bcdr55
-      revision: main
+      revision: c2bc86dea886560f8ae6540cfcbafe10ffe26475
     - name: zmk-rgb-battery-indicator
       remote: casab
       revision: d8b491c738a8b6763ee29a032c71b1c2f8def9f0
