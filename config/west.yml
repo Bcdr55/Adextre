@@ -4,8 +4,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: urob
       url-base: https://github.com/urob
-    - name: casab
-      url-base: https://github.com/casab
+    - name: Bcdr55
+      url-base: https://github.com/Bcdr55
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -15,7 +15,7 @@ manifest:
       remote: urob
       revision: v0.3 # Should match ZMK release.
     - name: zmk-rgb-led-overlay
-      remote: casab
+      remote: Bcdr55
       revision: main
     - name: zmk-rgb-battery-indicator
       remote: casab
