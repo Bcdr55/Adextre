@@ -125,17 +125,17 @@
 / {
     rgb_layer_indicator {
         compatible = "zmk,rgb-layer-indicator";
-        NAV {
+        navigation_layer {
             layer = <3>;
             color-hsb = <349 25 50>;
             leds = <20>;
         };
-        FUN {
+        functions_layer {
             layer = <4>;
             color-hsb = <349 25 50>;
             leds = <6>;
         };
-	NUM {
+	numbers_layer {
             layer = <5>;
             color-hsb = <349 25 50>;
             leds = <21>;
