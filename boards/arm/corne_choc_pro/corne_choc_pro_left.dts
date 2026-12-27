@@ -123,7 +123,15 @@
 };
 
 / {
-    rgb_layer_indicator {
+    behaviors {
+        bat_ind: bat_ind {
+            compatible = "zmk,behavior-rgb-battery-indicator";
+            #binding-cells = <0>;
+            leds = <20 15 14 9 6>;
+        };
+    }; 
+
+   rgb_layer_indicator {
         compatible = "zmk,rgb-layer-indicator";
         navigation_layer {
             layer = <3>;

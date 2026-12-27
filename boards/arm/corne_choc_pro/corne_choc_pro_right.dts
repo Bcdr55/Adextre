@@ -129,3 +129,13 @@
         reg = <0x36>;
     };
 };
+
+/ {
+    behaviors {
+        bat_ind: bat_ind {
+            compatible = "zmk,behavior-rgb-battery-indicator";
+            #binding-cells = <0>;
+            leds = <1 6 9 14 15>;
+        };
+    };
+};
