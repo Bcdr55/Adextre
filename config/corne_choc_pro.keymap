@@ -299,21 +299,14 @@
         compatible = "zmk,led-strip-overlay";
         led-strip = <&led_strip>;
         chain-length = <23>;
-        identify;   /* remove once you have noted the LED numbers */
     };
 
     behaviors {
-        bat_ind: battery_indicator {
-            compatible = "zmk,behavior-rgb-battery-indicator";
-            #binding-cells = <0>;
-            leds = <0 1 2 3 4>;   /* left to right */
-        };
-
         lt_bat: lt_battery_indicator {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
 	    flavor = "tap-preferred";
-	    tapping-term-ms = <1000>;
+	    tapping-term-ms = <500>;
             bindings = <&mo>, <&bat_ind>;
         }; 
     };

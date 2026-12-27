@@ -20,8 +20,8 @@ manifest:
       remote: Bcdr55
       revision: c2bc86dea886560f8ae6540cfcbafe10ffe26475
     - name: zmk-rgb-battery-indicator
-      remote: casab
-      revision: d8b491c738a8b6763ee29a032c71b1c2f8def9f0
+      remote: Bcdr55
+      revision: 0474ea87c258bf6258eb9173a440b426fe3ab195
     - name: zmk-rgb-layer-indicator
       remote: casab
       revision: 820f919de66a36d66a2e3d09911d334e6e3605b0
