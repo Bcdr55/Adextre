@@ -133,26 +133,33 @@
 
    rgb_layer_indicator {
         compatible = "zmk,rgb-layer-indicator";
-        navigation_layer {
+        
+	navigation_layer {
             layer = <3>;
-            color-hsb = <349 25 50>;
-            leds = <20>;
+            color-hsb = <320 70 80>;            /* pink */
+            leds = <22>;
         };
         functions_layer {
             layer = <4>;
-            color-hsb = <349 25 50>;
-            leds = <6>;
+            color-hsb = <320 70 80>;
+            leds = <21>;
         };
 	numbers_layer {
             layer = <5>;
-            color-hsb = <349 25 50>;
-            leds = <21>;
+            color-hsb = <320 70 80>;
+            leds = <3>;
+        };
+        system_layer {
+            layer = <6>;
+            color-hsb = <60 100 100>;         /* yellow */
+            leds = <5 10 13 16 19>;
         };
     };
 
     rgb_ble_indicator {
         compatible = "zmk,rgb-ble-indicator";
-        leds = <9 10 11 12 13>;
-        color-hsb = <180 100 50>;
+        leds = <5 10 13 16 19>;
+        color-hsb = <200 100 50>;           /* sky blue */
+	duration-ms = <5000>;
     };
 };
