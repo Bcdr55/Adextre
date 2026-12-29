@@ -148,9 +148,14 @@
 	    flavor = "tap-preferred";
 	    tapping-term-ms = <500>;
             bindings = <&mo>, <&bat_ind>;
-        }; 
+        };
+
+        num_led: num_led {
+            compatible = "zmk,behavior-num-led";
+            #binding-cells = <0>;
+        };
     };
-};
+}; 
 
 / {
     chosen {
