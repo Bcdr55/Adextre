@@ -23,8 +23,8 @@ manifest:
       remote: Bcdr55
       revision: 0474ea87c258bf6258eb9173a440b426fe3ab195
     - name: zmk-rgb-layer-indicator
-      remote: casab
-      revision: 820f919de66a36d66a2e3d09911d334e6e3605b0
+      remote: Bcdr55
+      revision: 3351c81341b48bcaaa2b791dc2914364e041f3c2
     - name: zmk-rgb-ble-indicator
       remote: Bcdr55
       revision: f834cdf385a96c1926d39b0f47feaa110df91a46
