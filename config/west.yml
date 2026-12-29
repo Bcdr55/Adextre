@@ -26,7 +26,7 @@ manifest:
       remote: casab
       revision: 820f919de66a36d66a2e3d09911d334e6e3605b0
     - name: zmk-rgb-ble-indicator
-      remote: casab
-      revision: fc6f6cffcc0c2525f0173d78e7a6d55382d648d6
+      remote: Bcdr55
+      revision: f834cdf385a96c1926d39b0f47feaa110df91a46
   self:
     path: config
