@@ -168,30 +168,30 @@
         adextre_layer {
             display-name = "Adextre";
             // --------------------------------------------------------------------------------
-            // |  ESC |  À  |  È  |  É   |   P   |    B   |  FUN  |  NUM  |     G    |    M    |   L  |  ’  |  K  |   Ù   |
-            // |   Ç  |GUI/O|ALT/A|CTRL/I|SHIFT/T|    V   |  NAV  |BAT/SYS|     F    | SHIFT/S |CTRL/N|ALT/R|GUI/U|   Z   |
-            // | LEFT |  ,  |  Q  |  Y   |   D   |    W   |               |     X    |    C    |   H  |  J  |  .  | RIGHT |
-            //                    | DEL  | E/SYM |BSPC/DIA|               | RET/DIA  |SPACE/SYM|  TAB |
+            // |  ESC |  À  |  È  |    É   |   P   |    B   |  FUN  |  NUM  |     G    |    M    |    L  |  ’  |  K  |   Ù   |
+            // |   Ê  |GUI/O|ALT/A| CTRL/I |SHIFT/T|    V   |  NAV  |BAT/SYS|     F    | SHIFT/S | CTRL/N|ALT/R|GUI/U|   Z   |
+            // | LEFT |  ,  |  Q  |    Y   |   D   |    W   |               |     X    |    C    |    H  |  J  |  .  | RIGHT |
+            //                    |BSPC/NAV| E/SYM | DEL/DIA|               | TAB/DIA  |SPACE/SYM|RET/NUM|
             bindings = <
-                &kp ESC             &uc UC_FR_A_GRAVE        &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P            &kp B            &tog FUN &tog NUM      &kp G           &kp M             &kp L           &qmark_ht 0 SINGLE_QUOTE &excl_ht 0 K       &uc UC_FR_U_GRAVE
-                &uc UC_FR_C_CEDILLA &slo_mt LGUI O           &slo_mt LALT A    &slo_mt LCTRL I   &slo_mt LSHIFT T &kp V            &tog NAV &lt_bat SYS 0 &kp F           &slo_mt RSHIFT S  &slo_mt RCTRL N &slo_mt RALT R           &slo_mt RGUI U     &kp Z
-                &capsword_ht 0 LEFT &semi_ht SEMICOLON COMMA &kp Q             &kp Y             &kp D            &kp W                                   &kp X           &kp C             &kp H           &kp J                    &colon_ht 0 PERIOD &pscrn_ht PRINTSCREEN RIGHT
-                                                                               &kp DEL           &slo_lt SYM E    &slo_lt DIA BSPC                        &slo_lt DIA RET &slo_lt SYM SPACE &kp TAB
+                &kp ESC                &uc UC_FR_A_GRAVE        &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P            &kp B            &tog FUN &tog NUM      &kp G           &kp M             &kp L           &qmark_ht 0 SINGLE_QUOTE &excl_ht 0 K       &uc UC_FR_U_GRAVE
+                &uc UC_FR_E_CIRCUMFLEX &slo_mt LGUI O           &slo_mt LALT A    &slo_mt LCTRL I   &slo_mt LSHIFT T &kp V            &tog NAV &lt_bat SYS 0 &kp F           &slo_mt RSHIFT S  &slo_mt RCTRL N &slo_mt RALT R           &slo_mt RGUI U     &kp Z
+                &capsword_ht 0 LEFT    &semi_ht SEMICOLON COMMA &kp Q             &kp Y             &kp D            &kp W                                   &kp X           &kp C             &kp H           &kp J                    &colon_ht 0 PERIOD &pscrn_ht PRINTSCREEN RIGHT
+                                                                                  &slo_lt NAV BSPC  &slo_lt SYM E    &slo_lt DIA DEL                         &slo_lt DIA TAB &slo_lt SYM SPACE &slo_lt NUM RET
             >;
         };
 
         symbols_layer {
             display-name = "Symbols";
             // -----------------------------------------------------------------------------------------
-            // |      |  §  |  &  |  #  |  @  |   °   |       |       |          |  €   |       |    $     |     %    |           |
-            // |  {   |  [  |  (  |  )  |  ]  |   }   |       |       |     “    |  «   |   <   |     >    |     »    |     ”     |
-            // |  "   | "|" |  \  |  /  |  _  |   ~   |               |          |      |       |          |          |           |
+            // |  "   |  §  |  &  |  #  |  @  |   °   |       |       |          |  €   |       |    $     |     %    |     =    |
+            // |  {   |  [  |  (  |  )  |  ]  |   }   |       |       |     “    |  «   |   <   |     >    |     »    |     ”    |
+            // |      | "|" |  \  |  /  |  _  |   ~   |               |          |      |       |          |          |          |
             //                    |     |     |       |               |          |      |       |
             bindings = <
-                &none    &uc UC_SECTION_SIGN  &kp AMPS &kp HASH &kp AT    &uc UC_DEGREE_SIGN &none &none &uc UC_BULLET                     &uc UC_CURR_EURO                                 &uc UC_CURR_POUND            &kp DOLLAR       &kp PRCNT                                         &uc UC_SKIER
-                &kp LBRC &kp LBKT             &kp LPAR &kp RPAR &kp RBKT  &kp RBRC           &none &none &uc UC_LEFT_DOUBLE_QUOTATION_MARK &uc UC_LEFT_POINTING_DOUBLE_ANGLE_QUOTATION_MARK &kp LT                       &kp GT           &uc UC_RIGHT_POINTING_DOUBLE_ANGLE_QUOTATION_MARK &uc UC_RIGHT_DOUBLE_QUOTATION_MARK
-                &kp DQT  &kp PIPE             &kp BSLH &kp FSLH &kp UNDER &kp TILDE                      &uc UC_NON_BREAKING_HYPHEN        &uc UC_HYPHEN                                    &uc UC_NARROW_NO_BREAK_SPACE &uc UC_EN_DASH   &uc UC_EM_DASH                                    &uc UC_HORIZONTAL_ELLIPSIS
-                                                       &trans   &trans    &trans                         &trans                            &trans                                           &trans
+                &kp DQT      &uc UC_SECTION_SIGN  &kp AMPS &kp HASH &kp AT    &uc UC_DEGREE_SIGN &none &none &uc UC_BULLET                     &uc UC_CURR_EURO                                 &uc UC_CURR_POUND            &kp DOLLAR       &kp PRCNT                                         &kp EQUAL
+                &kp LBRC     &kp LBKT             &kp LPAR &kp RPAR &kp RBKT  &kp RBRC           &none &none &uc UC_LEFT_DOUBLE_QUOTATION_MARK &uc UC_LEFT_POINTING_DOUBLE_ANGLE_QUOTATION_MARK &kp LT                       &kp GT           &uc UC_RIGHT_POINTING_DOUBLE_ANGLE_QUOTATION_MARK &uc UC_RIGHT_DOUBLE_QUOTATION_MARK
+                &uc UC_SKIER &kp PIPE             &kp BSLH &kp FSLH &kp UNDER &kp TILDE                      &uc UC_NON_BREAKING_HYPHEN        &uc UC_HYPHEN                                    &uc UC_NARROW_NO_BREAK_SPACE &uc UC_EN_DASH   &uc UC_EM_DASH                                    &uc UC_HORIZONTAL_ELLIPSIS
+                                                           &trans   &trans    &trans                         &trans                            &trans                                           &trans
             >;
         };
 
@@ -200,13 +200,13 @@
             // -----------------------------------------------------------------------------------------
             // |      |  Ö  |  Ä  |  Ï  |  Ë  |     |        |       |          |     |     |     |  U  |      |
             // |      |  Ô  |  Â  |  Î  |  Ê  |     |        |       |          |  ß  |  Ñ  |     |  Û  | LINUX|
-            // |      |  Œ  |  Æ  |  Ÿ  |     |     |                |          |     |     |     |     |  WIN |
+            // |      |  Œ  |  Æ  |  Ÿ  |     |     |                |          |  Ç  |     |     |     |  WIN |
             //                    |     |     |     |                |          |     |     |
             bindings = <
-                &none  &uc UC_DE_OE            &uc UC_DE_AE            &uc UC_FR_I_DIAERESIS  &uc UC_FR_E_DIAERESIS  &trans &none &none &trans &trans       &trans            &trans &uc UC_FR_U_DIAERESIS  &trans
-                &trans &uc UC_FR_O_CIRCUMFLEX  &uc UC_FR_A_CIRCUMFLEX  &uc UC_FR_I_CIRCUMFLEX &uc UC_FR_E_CIRCUMFLEX &trans &none &none &trans &uc UC_DE_SS &uc UC_ES_N_TILDE &trans &uc UC_FR_U_CIRCUMFLEX &uc UC_SET_LINUX
-                &trans &uc UC_FR_OE            &uc UC_FR_AE            &uc UC_FR_Y_DIAERESIS  &trans                 &trans             &trans &trans       &trans            &trans &trans                 &uc UC_SET_WIN_COMPOSE
-                                                                       &trans                 &trans                 &trans             &trans &trans       &trans
+                &none  &uc UC_DE_OE            &uc UC_DE_AE            &uc UC_FR_I_DIAERESIS  &uc UC_FR_E_DIAERESIS  &trans &none &none &trans &trans              &trans            &trans &uc UC_FR_U_DIAERESIS  &trans
+                &trans &uc UC_FR_O_CIRCUMFLEX  &uc UC_FR_A_CIRCUMFLEX  &uc UC_FR_I_CIRCUMFLEX &uc UC_FR_E_CIRCUMFLEX &trans &none &none &trans &uc UC_DE_SS        &uc UC_ES_N_TILDE &trans &uc UC_FR_U_CIRCUMFLEX &uc UC_SET_LINUX
+                &trans &uc UC_FR_OE            &uc UC_FR_AE            &uc UC_FR_Y_DIAERESIS  &trans                 &trans             &trans &uc UC_FR_C_CEDILLA &trans            &trans &trans                 &uc UC_SET_WIN_COMPOSE
+                                                                       &trans                 &trans                 &trans             &trans &trans              &trans
             >;
         };
 
