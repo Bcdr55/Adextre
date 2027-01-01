@@ -134,20 +134,15 @@
    rgb_layer_indicator {
         compatible = "zmk,rgb-layer-indicator";
         
-	navigation_layer {
+        navigation_layer {
             layer = <3>;
             color-hsb = <330 100 100>;            /* pink */
-            leds = <22>;
+            leds = <21>;
         };
         functions_layer {
             layer = <4>;
             color-hsb = <330 100 100>;
             leds = <21>;
-        };
-	numbers_layer {
-            layer = <5>;
-            color-hsb = <330 100 100>;
-            leds = <3>;
         };
     };
 
