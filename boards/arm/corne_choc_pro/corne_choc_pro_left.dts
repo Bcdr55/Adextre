@@ -139,11 +139,6 @@
             color-hsb = <330 100 100>;            /* pink */
             leds = <21>;
         };
-        functions_layer {
-            layer = <4>;
-            color-hsb = <330 100 100>;
-            leds = <21>;
-        };
     };
 
     rgb_ble_indicator {
