@@ -151,7 +151,7 @@
         };
 
         fun_led: fun_led {
-            compatible = "zmk,behavior-num-led";
+            compatible = "zmk,behavior-fun-led";
             #binding-cells = <0>;
         };
     };
