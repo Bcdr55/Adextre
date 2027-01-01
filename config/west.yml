@@ -24,7 +24,7 @@ manifest:
       revision: 0474ea87c258bf6258eb9173a440b426fe3ab195
     - name: zmk-rgb-layer-indicator
       remote: Bcdr55
-      revision: 3351c81341b48bcaaa2b791dc2914364e041f3c2
+      revision: 7127d245596302840d2f1d9faadb88513fca89c0
     - name: zmk-rgb-ble-indicator
       remote: Bcdr55
       revision: f834cdf385a96c1926d39b0f47feaa110df91a46
