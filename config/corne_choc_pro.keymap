@@ -174,7 +174,7 @@
             //                    |BSPC/NAV| E/SYM | DEL/DIA|               | TAB/DIA  |SPACE/SYM|RET/NUM|
             bindings = <
                 &uc UC_FR_U_GRAVE      &uc UC_FR_A_GRAVE        &uc UC_FR_E_GRAVE &uc UC_FR_E_ACUTE &kp P            &kp B            &tog NAV &tog FUN      &kp G           &kp M             &kp L           &qmark_ht 0 SINGLE_QUOTE &excl_ht 0 K       &uc UC_FR_C_CEDILLA
-                &uc UC_FR_E_CIRCUMFLEX &slo_mt LGUI O           &slo_mt LALT A    &slo_mt LCTRL I   &slo_mt LSHIFT T &kp V            &kp ESP  &lt_bat SYS 0 &kp F           &slo_mt RSHIFT S  &slo_mt RCTRL N &slo_mt RALT R           &slo_mt RGUI U     &kp Z
+                &uc UC_FR_E_CIRCUMFLEX &slo_mt LGUI O           &slo_mt LALT A    &slo_mt LCTRL I   &slo_mt LSHIFT T &kp V            &kp ESC  &lt_bat SYS 0 &kp F           &slo_mt RSHIFT S  &slo_mt RCTRL N &slo_mt RALT R           &slo_mt RGUI U     &kp Z
                 &capsword_ht 0 LEFT    &semi_ht SEMICOLON COMMA &kp Q             &kp Y             &kp D            &kp W                                   &kp X           &kp C             &kp H           &kp J                    &colon_ht 0 PERIOD &pscrn_ht PRINTSCREEN RIGHT
                                                                                   &slo_lt NAV BSPC  &slo_lt SYM E    &slo_lt DIA DEL                         &slo_lt DIA TAB &slo_lt SYM SPACE &slo_lt NUM RET
             >;
